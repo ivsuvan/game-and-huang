@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fkFlEUhRz7Fu8Db/GMIVIP6P5a5BKzjG8TlbZf5MHLg='; style-src 'sha256-qA5fs1XAepYlxKIZnSnEgZcAHiVQdsMIN7a+lXBugJA='; script-src-attr 'none'; style-src-attr 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+L/4sXz/nfcT2wC+DY2bDTZDY2rEi5MhtmkIfBlmTdE='; style-src 'sha256-gl8PaIwV5JuxIeAbjeeMQ7DwG5k3v9wDsGDaFz+TWU4='; script-src-attr 'none'; style-src-attr 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f3eb">
 <title>Game &amp; Huang · Xataka Arcade</title>
 <style>
@@ -119,6 +119,69 @@ h1 .amp{color:#ae3f26;letter-spacing:-.115em;font-size:.81em;margin:0 .045em 0 -
 }
 @media(max-width:340px){.hud{gap:6px}.faceplate{padding-inline:6px}.faults{gap:1px}.ridges{width:18px}.legend{gap:3px}.legend-left{gap:4px}}
 @media(max-width:420px){.ridges{display:none}.control-mid{gap:7px}.controls{gap:0}#action{min-width:94px;padding-inline:8px}#help{padding-inline:9px}}
+.mast .emblem{margin-left:auto;min-width:0;flex-shrink:1}
+#fullscreen{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:1px solid #aa9676;border-radius:10px;background:#eee3c9;color:#4b4032;box-shadow:inset 0 1px 0 #fff8e9,0 2px 0 #c4b397}
+#fullscreen svg{width:21px;height:21px}
+#fullscreen:active{transform:translateY(1px)}
+#fullscreen[aria-pressed="true"]{background:#e5d6b7;box-shadow:inset 0 1px 2px #a89270}
+#fullscreen .exit-icon,#fullscreen[aria-pressed="true"] .enter-icon{display:none}
+#fullscreen[aria-pressed="true"] .exit-icon{display:inline}
+@media(max-width:370px){.mast .emblem{width:18%}}
+
+html.is-fullscreen{
+ --safe-area-top:env(safe-area-inset-top,0px);
+ --safe-area-right:env(safe-area-inset-right,0px);
+ --safe-area-bottom:env(safe-area-inset-bottom,0px);
+ --safe-area-left:env(safe-area-inset-left,0px);
+ overflow:hidden;background:#e8dfcd
+}
+html.is-fullscreen body{
+ position:fixed;inset:0;inline-size:100%;block-size:100%;block-size:100svh;block-size:100dvh;
+ min-block-size:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+ align-content:stretch;align-items:stretch;background-color:#e8dfcd;
+ padding:max(5px,var(--safe-area-top)) max(5px,var(--safe-area-right)) max(10px,var(--safe-area-bottom)) max(5px,var(--safe-area-left))
+}
+.is-fullscreen .hint{display:none}
+.is-fullscreen .unit{
+ width:100%;max-width:210vh;max-width:210dvh;min-height:0;
+ display:grid;grid-template-rows:minmax(0,1fr) auto;
+ padding:clamp(9px,1.8vmin,22px) clamp(10px,2.6vmin,32px) clamp(12px,2vmin,24px)
+}
+.is-fullscreen .faceplate{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0}
+.is-fullscreen .bezel{display:grid;grid-template-rows:minmax(0,1fr);min-height:0}
+.is-fullscreen .lcd{display:flex;flex-direction:column;min-height:0}
+.is-fullscreen .hud,.is-fullscreen .mode-line,.is-fullscreen .touch-deck{flex:none}
+.is-fullscreen .playfield{height:auto;min-height:0;flex:1 1 0;container-type:size}
+.is-fullscreen .ghost-item,.is-fullscreen .live-item{width:min(5.5cqw,14cqh,58px);height:min(5.5cqw,14cqh,58px)}
+.is-fullscreen .avatar{width:min(12cqw,26cqh,116px)}
+.is-fullscreen .touch-key{min-width:clamp(66px,20vw,108px);min-height:clamp(44px,7vh,62px)}
+.is-fullscreen .manual{max-height:calc(100% - max(24px,var(--safe-area-top)) - max(16px,var(--safe-area-bottom)))}
+@media(orientation:landscape) and (max-height:540px){
+ .is-fullscreen .unit{max-width:none;padding:5px 12px 8px;border-radius:19px}
+ .is-fullscreen .faceplate{padding:3px 8px 4px;border-radius:13px}
+ .is-fullscreen .mast{margin:0 1px 2px}
+ .is-fullscreen .mast>div{display:flex;gap:12px;align-items:center}
+ .is-fullscreen h1{font-size:clamp(24px,5.6vw,35px);margin:0}
+ .is-fullscreen .brand{font-size:9px;letter-spacing:.6px}
+ .is-fullscreen .emblem{width:88px}
+ .is-fullscreen .bezel{padding:3px 5px 4px;border-radius:9px}
+ .is-fullscreen .hud{height:28px}
+ .is-fullscreen .stat{flex-direction:row;align-items:center}
+ .is-fullscreen .digits,.is-fullscreen #best-digits,.is-fullscreen #level-digits{height:16px}
+ .is-fullscreen .mode-line{height:14px}
+ .is-fullscreen .legend{padding:3px 2px 0;font-size:10px}
+ .is-fullscreen .legend-left svg{width:12px;height:12px}
+ .is-fullscreen .controls{margin:4px 4px 0}
+ .is-fullscreen .s1,.is-fullscreen .s2{top:8px}.is-fullscreen .s3,.is-fullscreen .s4{bottom:8px}
+ .is-fullscreen .s1,.is-fullscreen .s3{left:2px}.is-fullscreen .s2,.is-fullscreen .s4{right:2px}
+}
+@media(orientation:landscape) and (max-height:540px) and (pointer:coarse),
+      (orientation:landscape) and (max-height:540px) and (max-width:560px){
+ /* Reserve a strip at each side of the LCD so thumbs never cover a falling item. */
+ .is-fullscreen .lanes{inset-inline:clamp(55px,10%,88px)}
+ .is-fullscreen .touch-deck{position:absolute;inset:auto 0 17px;z-index:2;min-height:0;padding:0 3px;border:0;pointer-events:none}
+ .is-fullscreen .touch-key{pointer-events:auto;min-width:44px;width:clamp(44px,8%,76px);min-height:44px}
+}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
@@ -180,7 +243,9 @@ h1 .amp{color:#ae3f26;letter-spacing:-.115em;font-size:.81em;margin:0 .045em 0 -
 <path fill="#eadfc4" d="m0 22 29-19 35 17-28 22z"/><path fill="#bd9b67" d="M0 22v8l36 21v-9z"/><path fill="#dfc798" d="M36 42v9l28-23v-8z"/>
 <path fill="#dc7843" d="m15 22 16-10 18 9-15 12z"/><path d="m19 22 12-7 12 6"/>
 <path d="m4 32-6 4-5-2m18 2-6 5-5-3m18 2-6 5-5-3m18 2-6 5-5-3m18 2-6 5-5-3M43 47l4 4 6-4m-3-6 5 4 5-4m-3-5 5 4 5-4m-3-5 5 3 4-4M2 17l-5-3 4-3m7 3-5-3 4-4m7 3-5-3 4-3m7 3-5-3 4-3M40 7l4-4 5 2m-2 5 5-4 5 2m-2 6 5-4 5 2" />
-</g></svg></header>
+</g></svg>
+<button id="fullscreen" type="button" aria-label="Pantalla completa" aria-pressed="false" title="Pantalla completa"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="enter-icon" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><path class="exit-icon" d="M9 3v6H3m12-6v6h6m0 6h-6v6m-6 0v-6H3"/></svg></button>
+</header>
 <div class="bezel"><div class="lcd">
 <div class="hud" aria-hidden="true">
 <div class="stat"><span class="stat-label">PUNTOS</span><svg class="digits" id="score-digits"></svg></div>
@@ -311,6 +376,7 @@ const modeLabel = document.querySelector('#mode');
 const action = document.querySelector('#action');
 const sound = document.querySelector('#sound');
 const help = document.querySelector('#help');
+const fullscreen = document.querySelector('#fullscreen');
 const manual = document.querySelector('#manual');
 const closeHelp = document.querySelector('#close-help');
 const banner = document.querySelector('#banner');
@@ -605,6 +671,65 @@ sound.addEventListener('click',() => {
   else silence();
   unit.focus({preventScroll:true});
 });
+const screenRoot = document.documentElement;
+let screenTransition = false;
+let originalScroll = null;
+function nativeFullscreen() {
+  return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+}
+function setExpanded(expanded) {
+  screenRoot.classList.toggle('is-fullscreen', expanded);
+  fullscreen.setAttribute('aria-pressed', String(expanded));
+  const label = expanded
+    ? (nativeFullscreen() ? 'Salir de pantalla completa' : 'Salir de la vista ampliada')
+    : 'Pantalla completa';
+  fullscreen.setAttribute('aria-label', label);
+  fullscreen.title = label;
+  if (!expanded && originalScroll) {
+    window.scrollTo(originalScroll.x, originalScroll.y);
+    originalScroll = null;
+  }
+}
+function syncFullscreen() {
+  setExpanded(nativeFullscreen());
+  if (!manual.open && (document.activeElement === document.body || document.activeElement === screenRoot)) {
+    fullscreen.focus({preventScroll:true});
+  }
+}
+document.addEventListener('fullscreenchange', syncFullscreen);
+document.addEventListener('webkitfullscreenchange', syncFullscreen);
+fullscreen.addEventListener('click',async () => {
+  if (screenTransition) return;
+  if (nativeFullscreen()) {
+    const leave = document.exitFullscreen || document.webkitExitFullscreen;
+    screenTransition = true;
+    try { await leave.call(document); }
+    catch (_) { syncFullscreen(); }
+    finally { screenTransition = false; }
+    return;
+  }
+  if (screenRoot.classList.contains('is-fullscreen')) {
+    setExpanded(false);
+    return;
+  }
+  originalScroll = {x:window.scrollX, y:window.scrollY};
+  setExpanded(true);
+  const request = screenRoot.requestFullscreen || screenRoot.webkitRequestFullscreen;
+  const permitted = document.fullscreenEnabled ?? document.webkitFullscreenEnabled;
+  if (!request || permitted === false) return;
+  screenTransition = true;
+  try { await request.call(screenRoot); }
+  catch (_) { /* Keep the expanded layout when native fullscreen is unavailable. */ }
+  finally { screenTransition = false; }
+});
+document.addEventListener('keydown',event => {
+  if (event.key === 'Escape' && !manual.open && !nativeFullscreen() && !screenTransition && screenRoot.classList.contains('is-fullscreen')) {
+    event.preventDefault();
+    event.stopPropagation();
+    setExpanded(false);
+    fullscreen.focus({preventScroll:true});
+  }
+},true);
 // On touch screens the user activation can arrive after the initial pointerdown.
 unit.addEventListener('pointerup',() => {
   if (audioEnabled && audioContext?.state === 'suspended') audioContext.resume().catch(() => {});
@@ -685,7 +810,7 @@ unit.addEventListener('keydown',event => {
   } else if ((event.code === 'Space' || event.key === 'Enter') && event.target === unit) {
     event.preventDefault();
     if (!event.repeat) performAction();
-  } else if (event.key === 'Escape' && mode === 'running') {
+  } else if (event.key === 'Escape' && mode === 'running' && !screenRoot.classList.contains('is-fullscreen')) {
     event.preventDefault();
     changeMode('paused');
   }
